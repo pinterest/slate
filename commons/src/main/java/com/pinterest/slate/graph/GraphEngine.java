@@ -161,7 +161,7 @@ public class GraphEngine {
           try {
             if (!deltaGraph.get(i).getOutputResources().values().stream().flatMap(v -> v.stream())
                 .anyMatch(p -> p.equals(entry.getKey()))) {
-              throw new PlanException("Missign mutual edge connection, connect is specified in:"
+              throw new PlanException("Missing mutual edge connection, connect is specified in:"
                   + entry.getKey() + " but not in " + i);
             }
           } catch (Exception e) {
@@ -174,7 +174,7 @@ public class GraphEngine {
           try {
             if (!deltaGraph.get(i).getInputResources().values().stream().flatMap(v -> v.stream())
                 .anyMatch(p -> p.equals(entry.getKey()))) {
-              throw new PlanException("Missign mutual edge connection, connect is specified in:"
+              throw new PlanException("Missing mutual edge connection, connect is specified in:"
                   + entry.getKey() + " but not in " + i);
             }
           } catch (Exception e) {
@@ -186,7 +186,7 @@ public class GraphEngine {
         for (String i : r.getChildResources()) {
           try {
             if (!deltaGraph.get(i).getParentResource().equals(entry.getKey())) {
-              throw new PlanException("Missign mutual edge connection, connect is specified in:"
+              throw new PlanException("Missing mutual edge connection, connect is specified in:"
                   + entry.getKey() + " but not in " + i);
             }
           } catch (Exception e) {
@@ -198,7 +198,7 @@ public class GraphEngine {
         Resource parentResource = deltaGraph.get(r.getParentResource());
         if (parentResource.getChildResources() == null
             || !parentResource.getChildResources().contains(r.getId())) {
-          throw new PlanException("Missign mutual edge connection, connect is specified in:"
+          throw new PlanException("Missing mutual edge connection, connect is specified in:"
               + r.getParentResource() + " but not in " + parentResource.getId());
         }
       }
@@ -261,7 +261,7 @@ public class GraphEngine {
                 "Id rectification needed as the resource is existing resource but invalid id provided existingid:"
                     + rectifiedId + " newid:" + plan.getProposedResource().getId());
             throw new PlanException(
-                "Are you using the latest version of the existing Resource? Invalid id provided to modify exsiting resource existingid:"
+                "Are you using the latest version of the existing Resource? Invalid id provided to modify existing resource existingid:"
                     + rectifiedId + " proposedid:" + plan.getProposedResource().getId());
           }
           performIdSubstitution(deltaGraph, idSubstitutionMap, proposedResource, rectifiedId);

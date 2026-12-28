@@ -39,7 +39,7 @@ const ResourceConfigEditor: React.FC<IResourceConfigEditorProps> = ({ node, hand
                 dispatch(setOpenResourceEditor(false));
             }}
             onKeyDown={(e) => {
-                // when ctrl+a is pressed, the event propagates to parent and all nodes are being selected. so stop propogation
+                // when ctrl+a is pressed, the event propagates to parent and all nodes are being selected. so stop propagation
                 e.stopPropagation();
             }}
             fullWidth={true}

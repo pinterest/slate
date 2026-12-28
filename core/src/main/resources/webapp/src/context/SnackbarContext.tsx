@@ -50,7 +50,7 @@ export const SnackbarProvider: React.FC<ISnackbarProviderProps> = ({ children })
             if (snackbar.props && snackbar.props.onClose) {
                 snackbar.props.onClose(event, reason);
             }
-            // close this snackbar, otherwise it will show everytime
+            // close this snackbar, otherwise it will show every time
             setSnackbar(defaultSnackbar);
         },
     };

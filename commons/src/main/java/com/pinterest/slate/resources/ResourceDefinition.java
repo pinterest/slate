@@ -87,7 +87,7 @@ public interface ResourceDefinition {
             "project": {
               "type": "string",
               "title": "Project",
-              "description": "Project does this Resource belong / chargeback to.",
+              "description": "Project that this Resource belongs to / is charged back to.",
               "minLength": 2,
               "maxLength": 255
             },
@@ -152,8 +152,8 @@ public interface ResourceDefinition {
    * visible along with the relevant subGraph, this information should be used to
    * generate a {@link Plan}
    * 
-   * This method is also responsible to analyzing the upstream dependencies for
-   * the proposed changes. The function is expected consider input and output
+   * This method is also responsible for analyzing the upstream dependencies for
+   * the proposed changes. The function is expected to consider input and output
    * resource changes / connections
    * 
    * @param change contains current state and proposed state along with the delta
@@ -166,8 +166,8 @@ public interface ResourceDefinition {
   }
 
   /**
-   * Return metrics for this Resource, these metrics are used to render chart in
-   * UI.<br/>
+   * Return metrics for this Resource, these metrics are used to render charts in
+   * the UI.<br/>
    * <br/>
    * <br/>
    * 
@@ -192,7 +192,7 @@ public interface ResourceDefinition {
    * direct users of the API.
    * 
    * @param resource
-   * @return map of external urls and flagged with whether or not they can be
+   * @return map of external urls flagged with whether or not they can be
    *         embedded.
    * @throws Exception 
    */
