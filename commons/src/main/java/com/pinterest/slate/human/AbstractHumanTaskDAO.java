@@ -67,7 +67,7 @@ public interface AbstractHumanTaskDAO {
 
   default void validate(HumanTask task) {
     if (task.getProcessId() == null || task.getTaskId() == null) {
-      throw new IllegalArgumentException("Proces and Task ids can't be null");
+      throw new IllegalArgumentException("Process and Task ids can't be null");
     }
   }
 

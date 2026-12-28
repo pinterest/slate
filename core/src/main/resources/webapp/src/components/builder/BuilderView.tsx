@@ -163,7 +163,7 @@ const BuilderView: React.FC<IBuilderViewProps> = () => {
     if (!resourceDefinitions) {
         return null;
     }
-    // Have react flow provider in parent component, to access react flow store & to programatically trigger its actions
+    // Have react flow provider in parent component, to access react flow store & to programmatically trigger its actions
     return (
         <React.Fragment>
             <Box sx={{ display: 'flex', width: '100%', height: '100%' }}>

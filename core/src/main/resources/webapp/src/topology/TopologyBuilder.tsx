@@ -426,9 +426,9 @@ const TopologyBuilder: React.FC<ITopologyBuilderProps> = () => {
 
     /*
         When a non child node is dragged onto parent, warn user by showing red background. This can ideally be part of onNodeDrag handler, but
-        For controlled flow, nodeChangesHandler will be fired first follwed by onNodeDrag i.e, node updates will be done twice in redux store for each drag pos(x,y)
+        For controlled flow, nodeChangesHandler will be fired first followed by onNodeDrag i.e, node updates will be done twice in redux store for each drag pos(x,y)
         Due to 2 redux state changes immediately (in nodeChangesHandler + onNodeDrag), the drag effect is slightly flickering and not smooth
-        To avoid that & improve render performance, calling this method nodeChangesHandler by utlizing dragNodeRef and returning updated node data to sent to redux store once        
+        To avoid that & improve render performance, calling this method nodeChangesHandler by utilizing dragNodeRef and returning updated node data to sent to redux store once        
     */
     const getChangesForNodeDrag = useCallback(
         (allNodes: TNode[], nodeDragged: TNode): TNode[] => {
@@ -750,7 +750,7 @@ const TopologyBuilder: React.FC<ITopologyBuilderProps> = () => {
             /*
                 react flow has a limitation that parent nodes should appear before childs in the array. Without this, added child nodes will not be selectable inside parent
                 Ex: create a child node first -> then parent -> drag child to parent. This will not work properly without arranging parents first.
-                This can also be done just before dragging, but can do it here too everytime a tmp node is created. The same will be done when existing resources are added to workspace
+                This can also be done just before dragging, but can do it here too every time a tmp node is created. The same will be done when existing resources are added to workspace
                 This should be performed after connection as this method relies on data json
             */
             newNodes = arrangeNodesByParentsFirst(resMap, newNodes);

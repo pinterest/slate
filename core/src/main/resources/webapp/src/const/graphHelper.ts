@@ -176,7 +176,7 @@ export const canDeleteEdge = (nodes: TNode[], edgeToRemove: TEdge, removeInView:
 
 /*
     Deleting an edge may result in updating node json i/o handles. So this method will return both nodes, edges
-    Newly added edges: Will always be removed and its source/target nodes io json will be udpated
+    Newly added edges: Will always be removed and its source/target nodes io json will be updated
     Existing edges: Will always be removed.
         removeInView is false, then its considered actual edge deletion and nodes io json will be updated        
  */

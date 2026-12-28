@@ -159,7 +159,7 @@ public class HttpUtils {
       } else {
         throw new PlanException(
             "Code:" + req.getStatusLine().getStatusCode() + " " + entity != null ? entity
-                : "No error recieved");
+                : "No error received");
       }
     } catch (HttpHostConnectException e) {
       throw new ServiceUnavailableException();
@@ -204,10 +204,10 @@ public class HttpUtils {
         return GSON.fromJson(entity, t);
       } else {
         logger.severe("Code:" + req.getStatusLine().getStatusCode() + " " + entity != null ? entity
-            : "No error recieved");
+            : "No error received");
         throw new PlanException(
             "Code:" + req.getStatusLine().getStatusCode() + " " + entity != null ? entity
-                : "No error recieved");
+                : "No error received");
       }
     } catch (HttpHostConnectException e) {
       throw new ServiceUnavailableException();
